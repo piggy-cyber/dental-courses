@@ -24,6 +24,7 @@ const publicPathPrefixes = ["/clinic-duty/showcase"] as const;
 
 const publishedPagePrefixes = [
   "/auth",
+  "/gecko360",
   "/legal",
   "/queue",
   "/signin",
@@ -57,9 +58,15 @@ function clearInvalidAuthCookies(request: NextRequest, response: NextResponse) {
 
 // Refreshes the Supabase session cookie and keeps the private workspace private.
 export async function proxy(request: NextRequest) {
-  let supabaseResponse = NextResponse.next({ request });
-
   const path = request.nextUrl.pathname;
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.delete("x-gecko360-route");
+  if (matchesPathPrefix(path, "/gecko360")) {
+    requestHeaders.set("x-gecko360-route", "1");
+  }
+  const continueRequest = () => NextResponse.next({ request: { headers: requestHeaders } });
+  let supabaseResponse = continueRequest();
+
   if (path !== "/" && !isPublishedPage(path)) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
@@ -98,7 +105,7 @@ export async function proxy(request: NextRequest) {
           cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value)
           );
-          supabaseResponse = NextResponse.next({ request });
+          supabaseResponse = continueRequest();
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options)
           );

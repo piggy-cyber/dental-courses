@@ -24,7 +24,9 @@ function routeEffectsDisabled(pathname: string) {
     || pathname === "/"
     || pathname === "/lab-help-queue"
     || pathname === "/queue"
-    || pathname.startsWith("/queue/");
+    || pathname.startsWith("/queue/")
+    || pathname === "/gecko360"
+    || pathname.startsWith("/gecko360/");
 }
 
 function resolvedMotion(): SiteMotionMode {
