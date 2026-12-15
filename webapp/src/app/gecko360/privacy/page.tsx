@@ -186,9 +186,12 @@ export default function Gecko360PrivacyPage() {
         </p>
         <p>
           Data is not transferred for advertising, unrelated profiling, credit decisions,
-          or sale. It is not made available for human reading except when you affirmatively
-          request support, when required for security or abuse review, when required by law,
-          or after aggregation and anonymization.
+          or sale. Echo360 lesson data is not made available for human reading except when
+          you affirmatively include it in a support request, when required for security or
+          abuse review, when required by law, or after aggregation and anonymization.
+          Billing and account records may be reviewed only when needed to administer the
+          payment relationship you choose, including access recovery, subscription support,
+          refunds, fraud prevention, taxes, accounting, or legal compliance.
         </p>
       </section>
 

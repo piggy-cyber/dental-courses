@@ -155,6 +155,9 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
   await expect(page.getByText(/ExtensionPay receives ordinary network request information.*IP address/i)).toBeVisible();
   await expect(page.getByText(/Stripe may process an IP address.*approximate location derived from the IP address/i)).toBeVisible();
   await expect(page.getByText(/does not request GPS or precise device location/i)).toBeVisible();
+  await expect(
+    page.getByText(/Billing and account records may be reviewed only when needed to administer the payment relationship/i),
+  ).toBeVisible();
   await expect(page.getByRole("link", { name: "ExtensionPay's privacy information" })).toHaveAttribute(
     "href",
     "https://extensionpay.com/",
