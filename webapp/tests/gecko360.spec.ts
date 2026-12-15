@@ -120,13 +120,23 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
 
   await page.goto("/gecko360/terms");
   await expect(page.getByText(/Rick Ahn is the independent developer and seller/i)).toBeVisible();
-  await expect(page.getByText(/If it displays a different seller name, stop the purchase/i)).toBeVisible();
+  await expect(page.getByText(/If it displays a different seller name, checkout must not proceed/i)).toBeVisible();
+  await expect(page.getByText(/Gecko360 Premium is offered only at \$3\.99 USD per year/i)).toBeVisible();
+  await expect(page.getByText(/different price, currency, or billing interval, checkout must not proceed/i)).toBeVisible();
   await expect(page.getByText(/Cancellation stops future renewal and does not automatically refund a prior charge/i)).toBeVisible();
   await expect(page.getByText(/first paid charge for Gecko360 Premium is refundable.*seven calendar days/i)).toBeVisible();
   await expect(page.getByText(/Renewal charges are non-refundable except where legally required/i)).toBeVisible();
   await expect(page.getByText(/Gecko360 Free includes basic speed controls, TXT and VTT caption downloads/i)).toBeVisible();
   await expect(page.getByText(/does not bypass an.*download restriction/i)).toBeVisible();
   await expect(page.getByText(/not affiliated with, endorsed by, sponsored by, or an official product of Echo360/i).first()).toBeVisible();
+
+  await page.goto("/gecko360/privacy");
+  await expect(page.getByText(/normally uses Chrome Sync storage/i)).toBeVisible();
+  await expect(page.getByText(/local extension-storage fallback if Sync is unavailable/i)).toBeVisible();
+  await expect(page.getByText(/when a supported lesson opens and during bounded refreshes/i)).toBeVisible();
+  await expect(
+    page.locator("p").filter({ hasText: /Those requests do not include Echo360 activity, lesson titles, captions, transcripts/i }),
+  ).toBeVisible();
 });
 
 test("Gecko360 remains readable and contained on a mobile viewport", async ({ page }) => {

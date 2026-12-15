@@ -42,8 +42,9 @@ export default function Gecko360TermsPage() {
         </p>
         <p className={styles.legalCallout}>
           Before paying, confirm that Stripe&apos;s checkout identifies Rick Ahn as the seller.
-          If it displays a different seller name, stop the purchase and email
-          rick@fourthcanal.com so the listing can be corrected.
+          If it displays a different seller name, checkout must not proceed and the public
+          offering must be paused until the listing is corrected. Email rick@fourthcanal.com
+          to report it.
         </p>
       </section>
 
@@ -74,10 +75,11 @@ export default function Gecko360TermsPage() {
       <section>
         <h2>Annual subscription, renewal, and cancellation</h2>
         <p>
-          Gecko360 Premium costs $3.99 USD per year unless the checkout clearly displays a
-          different price before purchase. ExtensionPay and Stripe process the subscription.
-          An annual subscription may renew automatically at the disclosed price and interval
-          until canceled through subscription management.
+          Gecko360 Premium is offered only at $3.99 USD per year. If checkout displays a
+          different price, currency, or billing interval, checkout must not proceed and the
+          public offering must be paused until it is corrected. ExtensionPay and Stripe
+          process the subscription. An annual subscription may renew automatically at the
+          disclosed price and interval until canceled through subscription management.
         </p>
         <p>
           Cancel before the renewal date to stop future charges. Cancellation stops future

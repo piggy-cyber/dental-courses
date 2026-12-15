@@ -46,6 +46,13 @@ export default function Gecko360PrivacyPage() {
           the lesson tools you request. Echo360, Chrome, ExtensionPay, Stripe, and your
           school have their own privacy practices.
         </p>
+        <p>
+          A DOM-inert caption-source preloader may start on native Courses, Library, and
+          section routes so caption sources remain available if Echo360 navigates into a
+          lesson without a full page reload. It observes resource-timing names in memory,
+          does not read or alter the visible native page, and discards non-lesson
+          observations.
+        </p>
       </section>
 
       <section>
@@ -69,12 +76,17 @@ export default function Gecko360PrivacyPage() {
       <section>
         <h2>Local storage, downloads, and deletion</h2>
         <p>
-          Gecko360 stores preferences and access status in Chrome extension storage. It
-          does not save lesson playback positions or maintain a course-browsing history.
-          Caption text is processed for the current lesson and is saved as a file only when
-          you request a TXT or VTT download. A Premium video-download request opens only
-          the choices Echo360 already permits for the current signed-in lesson; Gecko360
-          does not reconstruct, scrape, or unlock a restricted media stream.
+          Gecko360 stores preferences and its smaller Premium-entitlement cache in local
+          Chrome extension storage. The packaged ExtensionPay library normally uses Chrome
+          Sync storage for its installation date, installation-specific access key, and
+          latest user record, with a local extension-storage fallback if Sync is unavailable.
+          Those billing-access values may therefore follow your Chrome profile&apos;s Sync
+          settings. Gecko360 does not save lesson playback positions or maintain a
+          course-browsing history. Caption text is processed for the current lesson and is
+          saved as a file only when you request a TXT or VTT download. A Premium
+          video-download request opens only the choices Echo360 already permits for the
+          current signed-in lesson; Gecko360 does not reconstruct, scrape, or unlock a
+          restricted media stream.
         </p>
         <p>
           Local extension data remains in your Chrome profile until you reset Gecko360 or
@@ -92,9 +104,10 @@ export default function Gecko360PrivacyPage() {
           opens an ExtensionPay payment page backed by Stripe.
         </p>
         <p>
-          ExtensionPay may store an installation date, an installation-specific access
-          key, billing email, and trial or subscription status. Gecko360 also keeps a local
-          access cache with the status and last successful verification time. Stripe
+          ExtensionPay&apos;s latest user record can include a billing email and trial or
+          subscription status, alongside its installation date and installation-specific
+          access key. Gecko360 keeps a separate local access cache with the status, plan
+          interval, access deadlines, and last successful verification time. Stripe
           processes payment details; Gecko360 does not receive or store your full card
           number.
         </p>
@@ -108,9 +121,13 @@ export default function Gecko360PrivacyPage() {
         <h2>Network access and service providers</h2>
         <p>
           Gecko360 connects to supported Echo360 domains to provide lesson features using
-          your authorized session. Billing-status and access-recovery requests contact
-          ExtensionPay, and Stripe processes a payment only when you choose to purchase.
-          Chrome handles extension storage and requested file downloads.
+          your authorized session. Gecko360 may ask ExtensionPay to refresh plan or
+          entitlement status when a supported lesson opens and during bounded refreshes
+          while that lesson remains open; the popup and Settings can also request status
+          when they open or regain focus. Those requests do not include Echo360 activity,
+          lesson titles, captions, transcripts, school credentials, or downloads. Stripe
+          processes a payment only when you choose to purchase. Chrome handles extension
+          storage and requested file downloads.
         </p>
         <p>
           The developer may see billing email, customer, subscription, and transaction
