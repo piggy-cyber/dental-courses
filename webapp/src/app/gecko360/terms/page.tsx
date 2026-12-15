@@ -78,8 +78,8 @@ export default function Gecko360TermsPage() {
           Gecko360 Premium is offered only at $3.99 USD per year. If checkout displays a
           different price, currency, or billing interval, checkout must not proceed and the
           public offering must be paused until it is corrected. ExtensionPay and Stripe
-          process the subscription. An annual subscription may renew automatically at the
-          disclosed price and interval until canceled through subscription management.
+          process the subscription. The subscription renews automatically each year at the
+          disclosed price unless canceled through subscription management.
         </p>
         <p>
           Cancel before the renewal date to stop future charges. Cancellation stops future

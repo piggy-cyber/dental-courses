@@ -132,6 +132,7 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
   await expect(page.getByText(/Rick Ahn is the independent developer and seller/i)).toBeVisible();
   await expect(page.getByText(/If it displays a different seller name, checkout must not proceed/i)).toBeVisible();
   await expect(page.getByText(/Gecko360 Premium is offered only at \$3\.99 USD per year/i)).toBeVisible();
+  await expect(page.getByText(/subscription renews automatically each year.*unless canceled/i)).toBeVisible();
   await expect(page.getByText(/different price, currency, or billing interval, checkout must not proceed/i)).toBeVisible();
   await expect(page.getByText(/Cancellation stops future renewal and does not automatically refund a prior charge/i)).toBeVisible();
   await expect(page.getByText(/cancel without a refund, Premium access normally continues through the paid term/i)).toBeVisible();
