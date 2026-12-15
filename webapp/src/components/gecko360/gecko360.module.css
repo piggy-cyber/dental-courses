@@ -429,8 +429,20 @@
 
 .controlRow {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
   gap: 0.55rem;
+}
+
+.controlStack {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.controlRowPrimary {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.controlRowSecondary {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
 }
 
 .controlRow span {
@@ -443,11 +455,32 @@
   font-weight: 850;
 }
 
-.controlRow span:nth-child(4),
-.controlRow span:nth-child(5) {
+.controlRowPrimary span:nth-child(3),
+.controlRowSecondary span:nth-child(4) {
   border-color: var(--gecko-lime);
   background: var(--gecko-lime);
   color: var(--gecko-navy);
+}
+
+.downloadControl {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.05rem;
+}
+
+.downloadControl small {
+  color: var(--gecko-lime);
+  font-size: 0.54rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.playerHint {
+  margin: 0.85rem 0 0;
+  color: #cbd5e8;
+  font-size: 0.76rem;
+  text-align: center;
 }
 
 .screenGrid {
@@ -875,9 +908,9 @@
     grid-template-columns: 1fr;
   }
 
-  .controlRow {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
+  .controlRow { gap: 0.4rem; }
+  .controlRowPrimary { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .controlRowSecondary { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
@@ -919,9 +952,11 @@
     padding-block: 4rem;
   }
 
-  .controlRow {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  .controlRow { gap: 0.28rem; }
+  .controlRowPrimary { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .controlRowSecondary { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .controlRow span { min-height: 2.7rem; border-radius: 0.7rem; font-size: 0.76rem; }
+  .downloadControl small { font-size: 0.43rem; }
 
   .screenCrop {
     aspect-ratio: 1 / 1;

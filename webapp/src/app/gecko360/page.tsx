@@ -154,7 +154,8 @@ export default function Gecko360Page() {
             </div>
             <p className={styles.availability}>
               <strong>Free forever:</strong> basic speed controls, TXT/VTT downloads, and the
-              Default theme. No account or card is needed to try Premium for seven days.
+              Default theme. No Gecko360 website account is required. Start the seven-day
+              Premium trial with an email confirmation—no card needed.
             </p>
           </div>
           <div className={styles.heroVisual} aria-label="Gecko360 cartoon lecturer mascot">
@@ -197,16 +198,36 @@ export default function Gecko360Page() {
               </article>
             ))}
           </div>
-          <div className={styles.playerDemo} aria-label="Illustration of the fixed Gecko360 lesson control bar">
+          <div
+            className={styles.playerDemo}
+            data-gecko-control-demo="true"
+            aria-label="Illustration of the fixed Gecko360 lesson control bar"
+          >
             <div className={styles.playerTop}>
               <span>GECKO360 LESSON CONTROLS</span>
               <span>Fixed beside the player</span>
             </div>
             <div className={styles.progressTrack}><span /></div>
-            <div className={styles.controlRow} aria-hidden="true">
-              <span>↶10</span><span>−</span><span>1×</span><span>▶</span><span>CC</span>
-              <span>+</span><span>◉</span><span>TXT</span><span>⚙</span>
+            <div className={styles.controlStack} aria-hidden="true">
+              <div className={`${styles.controlRow} ${styles.controlRowPrimary}`} data-control-row="primary">
+                <span data-control="back-60">↶60</span>
+                <span data-control="back-10">↶10</span>
+                <span data-control="play">▶</span>
+                <span data-control="forward-10">↷10</span>
+                <span data-control="forward-60">↷60</span>
+              </div>
+              <div className={`${styles.controlRow} ${styles.controlRowSecondary}`} data-control-row="secondary">
+                <span data-control="slower">−</span>
+                <span data-control="speed">1×</span>
+                <span data-control="faster">+</span>
+                <span data-control="captions">CC</span>
+                <span data-control="caption-smaller">A−</span>
+                <span data-control="caption-larger">A+</span>
+                <span className={styles.downloadControl} data-control="downloads">↓<small>Popup</small></span>
+                <span data-control="settings">⚙</span>
+              </div>
             </div>
+            <p className={styles.playerHint}>The download button opens the popup for TXT, VTT, and permitted video choices.</p>
           </div>
         </section>
 
@@ -250,7 +271,7 @@ export default function Gecko360Page() {
           <div className={styles.sectionHeader}>
             <p className={styles.eyebrow}>Simple annual access</p>
             <h2>Useful free. Delightful Premium.</h2>
-            <p>Start with the essentials. Try every Premium feature for seven days without entering a card.</p>
+            <p>Start with the essentials. Confirm your email to try every Premium feature for seven days without entering a card.</p>
           </div>
           <div className={styles.compareGrid}>
             <article className={styles.priceCard}>
@@ -276,8 +297,8 @@ export default function Gecko360Page() {
                 <li>Every Gecko360 UI theme</li>
               </ul>
               <p className={styles.trialNote}>
-                Seven-day no-card trial. The trial ends automatically; a paid annual
-                subscription starts only if you choose to upgrade.
+                Confirm your email to start the seven-day no-card trial. The trial ends
+                automatically; a paid annual subscription starts only if you choose to upgrade.
               </p>
             </article>
           </div>
@@ -296,7 +317,7 @@ export default function Gecko360Page() {
           <div className={styles.faqGrid}>
             <details>
               <summary>Will Gecko360 change my Echo360 Courses or Library pages?</summary>
-              <p>No. Version 1 leaves Courses, Library, and section pages native and untouched. Gecko360 activates its study tools on supported lesson-player pages.</p>
+              <p>No. This release leaves Courses, Library, and section pages native and untouched. Gecko360 activates its study tools on supported lesson-player pages.</p>
             </details>
             <details>
               <summary>Does Gecko360 download lecture video or audio?</summary>
@@ -304,7 +325,7 @@ export default function Gecko360Page() {
             </details>
             <details>
               <summary>Do I need a Gecko360 website account?</summary>
-              <p>No. The extension works in Chrome and uses your existing authorized Echo360 session. ExtensionPay and Stripe handle optional trial, purchase, and access recovery.</p>
+              <p>No. The extension works in Chrome and uses your existing authorized Echo360 session. Starting a Premium trial requires an email confirmation through ExtensionPay; no credit card is required. ExtensionPay and Stripe handle optional trial, purchase, and access recovery.</p>
             </details>
             <details>
               <summary>What happens after the seven-day trial?</summary>

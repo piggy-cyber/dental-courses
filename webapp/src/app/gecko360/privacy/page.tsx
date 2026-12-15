@@ -37,7 +37,7 @@ export default function Gecko360PrivacyPage() {
         <h2>Scope and product boundary</h2>
         <p>
           Gecko360 is an independent Chrome extension for supported Echo360 lesson-player
-          pages. Version 1 does not discover, restyle, or modify Echo360 Courses, Library,
+          pages. This release does not discover, restyle, or modify Echo360 Courses, Library,
           or section pages. It does not record or resume lesson positions, and it does not
           ask for your school password.
         </p>

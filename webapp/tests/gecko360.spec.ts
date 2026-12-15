@@ -117,6 +117,16 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
   await expect(page.getByText(/Premium opens Echo360’s own video-download choices/i)).toBeVisible();
   await expect(page.getByText(/Restrictions are never bypassed/i)).toBeVisible();
   await expect(page.getByText(/Coming soon to the Chrome Web Store/i).first()).toBeVisible();
+  await expect(page.getByText(/No Gecko360 website account is required/i)).toBeVisible();
+  await expect(page.getByText(/Start the seven-day Premium trial with an email confirmation/i)).toBeVisible();
+
+  const controlDemo = page.locator("[data-gecko-control-demo='true']");
+  await expect(controlDemo.locator("[data-control-row]")).toHaveCount(2);
+  await expect(controlDemo.locator("[data-control]")).toHaveCount(13);
+  await expect(controlDemo.locator("[data-control='downloads']")).toContainText(/popup/i);
+  await expect(controlDemo.locator("[data-control='focus'], [data-control='txt']")).toHaveCount(0);
+  await page.getByText("Will Gecko360 change my Echo360 Courses or Library pages?").click();
+  await expect(page.getByText(/This release leaves Courses, Library, and section pages native and untouched/i)).toBeVisible();
 
   await page.goto("/gecko360/terms");
   await expect(page.getByText(/Rick Ahn is the independent developer and seller/i)).toBeVisible();
@@ -124,13 +134,17 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
   await expect(page.getByText(/Gecko360 Premium is offered only at \$3\.99 USD per year/i)).toBeVisible();
   await expect(page.getByText(/different price, currency, or billing interval, checkout must not proceed/i)).toBeVisible();
   await expect(page.getByText(/Cancellation stops future renewal and does not automatically refund a prior charge/i)).toBeVisible();
+  await expect(page.getByText(/cancel without a refund, Premium access normally continues through the paid term/i)).toBeVisible();
   await expect(page.getByText(/first paid charge for Gecko360 Premium is refundable.*seven calendar days/i)).toBeVisible();
   await expect(page.getByText(/Renewal charges are non-refundable except where legally required/i)).toBeVisible();
+  await expect(page.getByText(/approved eligible refund includes immediate subscription cancellation/i)).toBeVisible();
+  await expect(page.getByText(/Premium access ends when the payment provider records the cancellation.*Free features remain available/i)).toBeVisible();
   await expect(page.getByText(/Gecko360 Free includes basic speed controls, TXT and VTT caption downloads/i)).toBeVisible();
   await expect(page.getByText(/does not bypass an.*download restriction/i)).toBeVisible();
   await expect(page.getByText(/not affiliated with, endorsed by, sponsored by, or an official product of Echo360/i).first()).toBeVisible();
 
   await page.goto("/gecko360/privacy");
+  await expect(page.getByText(/This release does not discover, restyle, or modify Echo360 Courses/i)).toBeVisible();
   await expect(page.getByText(/normally uses Chrome Sync storage/i)).toBeVisible();
   await expect(page.getByText(/local extension-storage fallback if Sync is unavailable/i)).toBeVisible();
   await expect(page.getByText(/when a supported lesson opens and during bounded refreshes/i)).toBeVisible();

@@ -83,9 +83,9 @@ export default function Gecko360TermsPage() {
         </p>
         <p>
           Cancel before the renewal date to stop future charges. Cancellation stops future
-          renewal and does not automatically refund a prior charge. Premium access normally
-          continues through the paid term unless the payment provider, fraud prevention,
-          applicable law, or a refund requires earlier termination.
+          renewal and does not automatically refund a prior charge. If you cancel without a
+          refund, Premium access normally continues through the paid term unless the payment
+          provider, fraud prevention, or applicable law requires earlier termination.
         </p>
       </section>
 
@@ -95,6 +95,11 @@ export default function Gecko360TermsPage() {
           The first paid charge for Gecko360 Premium is refundable when the buyer requests
           the refund within seven calendar days after that charge. Renewal charges are
           non-refundable except where legally required.
+        </p>
+        <p>
+          An approved eligible refund includes immediate subscription cancellation. Premium
+          access ends when the payment provider records the cancellation, while Gecko360 Free
+          features remain available.
         </p>
         <p>
           Send the request to <a href="mailto:rick@fourthcanal.com?subject=Gecko360%20refund">rick@fourthcanal.com</a>{" "}
