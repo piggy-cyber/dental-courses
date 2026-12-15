@@ -55,6 +55,7 @@ export default function Gecko360PrivacyPage() {
           <li>The current supported Echo360 lesson URL and title.</li>
           <li>Player state needed to show speed, caption, Focus, and shortcut controls during the open lesson.</li>
           <li>Caption cues, transcript text, and caption resource addresses available to your authorized lesson.</li>
+          <li>The availability and labels of video-download choices that Echo360 exposes to your signed-in account.</li>
           <li>Your Gecko360 settings, selected theme, caption preferences, shortcut choices, and controller visibility.</li>
           <li>The TXT or VTT download you expressly request.</li>
         </ul>
@@ -71,7 +72,9 @@ export default function Gecko360PrivacyPage() {
           Gecko360 stores preferences and access status in Chrome extension storage. It
           does not save lesson playback positions or maintain a course-browsing history.
           Caption text is processed for the current lesson and is saved as a file only when
-          you request a TXT or VTT download.
+          you request a TXT or VTT download. A Premium video-download request opens only
+          the choices Echo360 already permits for the current signed-in lesson; Gecko360
+          does not reconstruct, scrape, or unlock a restricted media stream.
         </p>
         <p>
           Local extension data remains in your Chrome profile until you reset Gecko360 or
@@ -138,7 +141,7 @@ export default function Gecko360PrivacyPage() {
         <ul>
           <li><strong>Echo360 host access</strong> to run the lesson tools on supported Echo360 pages.</li>
           <li><strong>Storage</strong> for your settings and Premium access status.</li>
-          <li><strong>Downloads</strong> for TXT or VTT files you request.</li>
+          <li><strong>Downloads</strong> for TXT or VTT files you request. Echo360 itself handles any permitted video file you select in its Download Assets window.</li>
           <li><strong>Scripting and web navigation</strong> to activate the lesson tools after supported navigation.</li>
         </ul>
       </section>

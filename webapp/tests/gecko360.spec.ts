@@ -88,7 +88,10 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
   await page.goto("/gecko360");
   await expect(page.getByText("$3.99", { exact: false }).first()).toBeVisible();
   await expect(page.getByText(/seven-day no-card trial/i).first()).toBeVisible();
-  await expect(page.getByText(/basic speed controls.*Default theme/i).first()).toBeVisible();
+  await expect(page.getByText("TXT and VTT caption downloads", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("Default Gecko360 theme", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Premium opens Echo360’s own video-download choices/i)).toBeVisible();
+  await expect(page.getByText(/Restrictions are never bypassed/i)).toBeVisible();
   await expect(page.getByText(/Coming soon to the Chrome Web Store/i).first()).toBeVisible();
 
   await page.goto("/gecko360/terms");
@@ -97,6 +100,8 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
   await expect(page.getByText(/Cancellation stops future renewal and does not automatically refund a prior charge/i)).toBeVisible();
   await expect(page.getByText(/first paid charge for Gecko360 Premium is refundable.*seven calendar days/i)).toBeVisible();
   await expect(page.getByText(/Renewal charges are non-refundable except where legally required/i)).toBeVisible();
+  await expect(page.getByText(/Gecko360 Free includes basic speed controls, TXT and VTT caption downloads/i)).toBeVisible();
+  await expect(page.getByText(/does not bypass an.*download restriction/i)).toBeVisible();
   await expect(page.getByText(/not affiliated with, endorsed by, sponsored by, or an official product of Echo360/i).first()).toBeVisible();
 });
 

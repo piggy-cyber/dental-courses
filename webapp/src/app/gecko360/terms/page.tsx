@@ -50,9 +50,12 @@ export default function Gecko360TermsPage() {
       <section>
         <h2>Free access and Premium features</h2>
         <p>
-          Gecko360 Free includes basic speed controls and the Default theme. Premium
-          includes captions, Focus view, TXT and VTT caption downloads, keyboard shortcuts,
-          and all Gecko360 interface themes. Features may be adjusted when necessary for
+          Gecko360 Free includes basic speed controls, TXT and VTT caption downloads, and
+          the Default theme. Premium includes captions, Focus view, keyboard shortcuts,
+          all Gecko360 interface themes, and a shortcut to video-download choices that
+          Echo360 makes available to the signed-in user. Gecko360 does not bypass an
+          instructor, institution, media, term, role, or interactive-poll download
+          restriction. Features may be adjusted when necessary for
           compatibility, security, law, or Chrome Web Store policy, but paid access will not
           be represented as including a feature that is knowingly unavailable.
         </p>
