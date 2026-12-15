@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useMemo, useState, type FormEvent } from "react";
 import { SignInButton } from "@/components/SignInButton";
 import {
@@ -27,6 +28,7 @@ export function QueueDashboard({
   signedIn,
   viewerProfileId,
 }: QueueDashboardProps) {
+  const router = useRouter();
   const [lobbies, setLobbies] = useState(initialLobbies);
   const [requests, setRequests] = useState(promotionRequests);
   const [name, setName] = useState("");
@@ -52,7 +54,7 @@ export function QueueDashboard({
       const payload = await response.json() as { lobby?: QueueLobby; message?: string };
       if (!response.ok || !payload.lobby) throw new Error(payload.message || "Could not create the lobby.");
       setLobbies((current) => [payload.lobby!, ...current]);
-      window.location.assign(`/queue/r/${payload.lobby.slug}/admin`);
+      router.push(`/queue/r/${payload.lobby.slug}/admin`);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not create the lobby.");
     } finally {

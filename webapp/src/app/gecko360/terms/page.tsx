@@ -92,7 +92,7 @@ export default function Gecko360TermsPage() {
           non-refundable except where legally required.
         </p>
         <p>
-          Send the request to <a href="mailto:rick@fourthcanal.com?subject=Gecko360%20refund">rick@fourthcanal.com</a>
+          Send the request to <a href="mailto:rick@fourthcanal.com?subject=Gecko360%20refund">rick@fourthcanal.com</a>{" "}
           using the billing email when possible. Nothing in this policy limits non-waivable
           rights under applicable consumer law.
         </p>
@@ -162,8 +162,8 @@ export default function Gecko360TermsPage() {
           consent.
         </p>
         <p>
-          Questions, access problems, cancellation help, or refund requests can be sent to
-          <a href="mailto:rick@fourthcanal.com?subject=Gecko360%20terms"> rick@fourthcanal.com</a>.
+          Questions, access problems, cancellation help, or refund requests can be sent to{" "}
+          <a href="mailto:rick@fourthcanal.com?subject=Gecko360%20terms">rick@fourthcanal.com</a>.
           Review the <Link href="/gecko360/privacy">Gecko360 Privacy Policy</Link> for data practices.
         </p>
       </section>
