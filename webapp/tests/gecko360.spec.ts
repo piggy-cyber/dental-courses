@@ -152,6 +152,17 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
   await expect(
     page.locator("p").filter({ hasText: /Those requests do not include Echo360 activity, lesson titles, captions, transcripts/i }),
   ).toBeVisible();
+  await expect(page.getByText(/ExtensionPay receives ordinary network request information.*IP address/i)).toBeVisible();
+  await expect(page.getByText(/Stripe may process an IP address.*approximate location derived from the IP address/i)).toBeVisible();
+  await expect(page.getByText(/does not request GPS or precise device location/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "ExtensionPay's privacy information" })).toHaveAttribute(
+    "href",
+    "https://extensionpay.com/",
+  );
+  await expect(page.getByRole("link", { name: "Stripe's privacy policy" })).toHaveAttribute(
+    "href",
+    "https://stripe.com/privacy",
+  );
 });
 
 test("Gecko360 remains readable and contained on a mobile viewport", async ({ page }) => {

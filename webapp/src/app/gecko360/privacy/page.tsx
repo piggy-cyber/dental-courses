@@ -99,9 +99,12 @@ export default function Gecko360PrivacyPage() {
       <section>
         <h2>Premium trial, payment, and access recovery</h2>
         <p>
-          Gecko360 uses ExtensionPay to start the seven-day no-card trial, verify Premium
-          access, restore access, and open subscription management. Purchasing Premium
-          opens an ExtensionPay payment page backed by Stripe.
+          Gecko360 uses <a href="https://extensionpay.com/">ExtensionPay</a> to start the
+          seven-day no-card trial, verify Premium access, restore access, and open
+          subscription management. Purchasing Premium opens an ExtensionPay payment page
+          backed by Stripe. You can review <a href="https://extensionpay.com/">ExtensionPay&apos;s
+          privacy information</a> and <a href="https://stripe.com/privacy">Stripe&apos;s privacy
+          policy</a> on their websites.
         </p>
         <p>
           ExtensionPay&apos;s latest user record can include a billing email and trial or
@@ -134,6 +137,16 @@ export default function Gecko360PrivacyPage() {
           records in ExtensionPay or Stripe when needed for access recovery, support,
           refunds, fraud prevention, taxes, accounting, or legal compliance. Financial
           records may be retained when required by law or provider policy.
+        </p>
+        <p>
+          When Gecko360 contacts ExtensionPay, ExtensionPay receives ordinary network
+          request information such as the requesting IP address and browser request
+          headers. When you use Stripe&apos;s checkout or payment services, Stripe may process
+          an IP address, browser or device signals, and approximate location derived from
+          the IP address for payment processing, security, fraud prevention, tax, and legal
+          compliance. Gecko360 does not request GPS or precise device location and does not
+          add Echo360 activity, lesson titles, captions, transcripts, school credentials,
+          or downloads to those provider requests.
         </p>
       </section>
 
