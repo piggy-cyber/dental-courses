@@ -56,7 +56,13 @@ const features = [
   {
     icon: "TXT",
     title: "TXT and VTT downloads",
-    copy: "Save available lesson captions as clean text or timed WebVTT. Gecko360 does not download video or audio.",
+    copy: "Save available lesson captions as clean text or timed WebVTT. Both transcript formats stay free.",
+    access: "Free",
+  },
+  {
+    icon: "↓",
+    title: "Permitted video downloads",
+    copy: "Premium opens Echo360’s own video-download choices when your instructor or institution allows them. Restrictions are never bypassed.",
     access: "Premium",
   },
   {
@@ -115,6 +121,7 @@ const softwareApplication = {
     "Readable captions",
     "Focus view",
     "TXT and VTT caption downloads",
+    "Echo-permitted video downloads",
     "Keyboard shortcuts",
     "Gecko360 interface themes",
   ],
@@ -146,8 +153,8 @@ export default function Gecko360Page() {
               </Link>
             </div>
             <p className={styles.availability}>
-              <strong>Free forever:</strong> basic speed controls + Default theme. No account
-              or card is needed to try Premium for seven days.
+              <strong>Free forever:</strong> basic speed controls, TXT/VTT downloads, and the
+              Default theme. No account or card is needed to try Premium for seven days.
             </p>
           </div>
           <div className={styles.heroVisual} aria-label="Gecko360 cartoon lecturer mascot">
@@ -166,14 +173,14 @@ export default function Gecko360Page() {
         <section className={styles.trustStrip} aria-label="Gecko360 product boundaries">
           <div>
             <span><strong>Echo-only</strong> page access</span>
-            <span><strong>No</strong> video or audio downloading</span>
+            <span><strong>No</strong> bypass of Echo360 download restrictions</span>
             <span><strong>No</strong> course-page redesign</span>
           </div>
         </section>
 
         <section className={styles.section} id="features">
           <div className={styles.sectionHeader}>
-            <p className={styles.eyebrow}>One small bar, six useful jobs</p>
+            <p className={styles.eyebrow}>One small bar, seven useful jobs</p>
             <h2>More control. Less hunting.</h2>
             <p>
               Gecko360 concentrates the study tools around the supported Echo360 lesson
@@ -252,6 +259,7 @@ export default function Gecko360Page() {
               <p className={styles.price}>$0</p>
               <ul className={styles.featureList}>
                 <li>Basic lesson speed controls</li>
+                <li>TXT and VTT caption downloads</li>
                 <li>Default Gecko360 theme</li>
                 <li>No Gecko360 account required</li>
               </ul>
@@ -263,7 +271,7 @@ export default function Gecko360Page() {
               <ul className={styles.featureList}>
                 <li>Readable, adjustable captions</li>
                 <li>Focus view</li>
-                <li>TXT and VTT caption downloads</li>
+                <li>Echo-permitted video downloads</li>
                 <li>Keyboard shortcuts</li>
                 <li>Every Gecko360 UI theme</li>
               </ul>
@@ -292,7 +300,7 @@ export default function Gecko360Page() {
             </details>
             <details>
               <summary>Does Gecko360 download lecture video or audio?</summary>
-              <p>No. Gecko360 can save available captions as TXT or VTT; it does not download video or audio.</p>
+              <p>Premium can open Echo360’s own available video-download choices. If your instructor, institution, media permissions, or unanswered interactive polls disable video downloads, Gecko360 does not bypass that restriction. TXT and VTT transcript downloads remain free.</p>
             </details>
             <details>
               <summary>Do I need a Gecko360 website account?</summary>
@@ -300,7 +308,7 @@ export default function Gecko360Page() {
             </details>
             <details>
               <summary>What happens after the seven-day trial?</summary>
-              <p>The no-card trial ends automatically. Basic speed controls and the Default theme remain free. You can choose the $3.99/year plan to restore Premium features.</p>
+              <p>The no-card trial ends automatically. Basic speed controls, TXT/VTT downloads, and the Default theme remain free. You can choose the $3.99/year plan to restore Premium features.</p>
             </details>
             <details>
               <summary>Does Gecko360 track my lectures?</summary>
