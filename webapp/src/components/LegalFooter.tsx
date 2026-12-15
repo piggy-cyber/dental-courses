@@ -21,8 +21,9 @@ export function LegalFooter() {
   const isIsolatedAtlasSession = pathname.startsWith("/games/living-atlas/runs/") || pathname.startsWith("/games/living-atlas/recall/");
   const isStandaloneLabQueue = pathname === "/lab-help-queue";
   const isQueueMaster = pathname === "/" || pathname === "/queue" || pathname.startsWith("/queue/");
+  const isGecko360 = pathname === "/gecko360" || pathname.startsWith("/gecko360/");
 
-  if (hasIntegratedFooter || isIsolatedAtlasSession || isStandaloneLabQueue || isQueueMaster) return null;
+  if (hasIntegratedFooter || isIsolatedAtlasSession || isStandaloneLabQueue || isQueueMaster || isGecko360) return null;
 
   return (
     <footer className={`${isGame ? "" : "fc-site"} site-legal-footer border-t border-brand-line bg-brand-panel text-brand-muted`}>

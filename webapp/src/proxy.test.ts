@@ -47,10 +47,22 @@ describe("request proxy", () => {
     expect(response.headers.get("location")).toBeNull();
   });
 
-  it.each(["/queue", "/queue/about", "/queue/instructions", "/queue/support", "/queue/dashboard", "/queue/features", "/queue/use-cases", "/queue/pricing", "/queue/how-it-works", "/queue/privacy", "/queue/terms", "/queue/r/front-desk/join", "/queue/r/front-desk/staff", "/legal", "/visilearn/privacy"])(
+  it.each(["/queue", "/queue/about", "/queue/instructions", "/queue/support", "/queue/dashboard", "/queue/features", "/queue/use-cases", "/queue/pricing", "/queue/how-it-works", "/queue/privacy", "/queue/terms", "/queue/r/front-desk/join", "/queue/r/front-desk/staff", "/legal", "/visilearn/privacy", "/gecko360", "/gecko360/privacy", "/gecko360/terms"])(
     "keeps the published page available at %s",
     async (path) => {
       mocks.getUser.mockResolvedValue({ data: { user: null }, error: null });
+
+      const response = await proxy(request(path));
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get("location")).toBeNull();
+    },
+  );
+
+  it.each(["/gecko360", "/gecko360/privacy", "/gecko360/terms"])(
+    "keeps Gecko360 public when Auth fails at %s",
+    async (path) => {
+      mocks.getUser.mockRejectedValue(new Error("Auth temporarily unavailable"));
 
       const response = await proxy(request(path));
 
@@ -130,4 +142,18 @@ describe("request proxy", () => {
     expect(response.status).toBe(200);
     expect(mocks.createServerClient).not.toHaveBeenCalled();
   });
+
+  it.each(["/gecko360", "/gecko360/privacy", "/gecko360/terms"])(
+    "serves Gecko360 without Supabase configuration at %s",
+    async (path) => {
+      delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+      delete process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+      const response = await proxy(request(path));
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get("location")).toBeNull();
+      expect(mocks.createServerClient).not.toHaveBeenCalled();
+    },
+  );
 });

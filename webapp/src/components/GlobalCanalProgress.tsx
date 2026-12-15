@@ -29,7 +29,8 @@ export function GlobalCanalProgress() {
   const isIsolatedAtlasSession = pathname.startsWith("/games/living-atlas/runs/") || pathname.startsWith("/games/living-atlas/recall/");
   const isStandaloneLabQueue = pathname === "/lab-help-queue";
   const isQueueMaster = pathname === "/" || pathname === "/queue" || pathname.startsWith("/queue/");
-  if (isIsolatedAtlasSession || isStandaloneLabQueue || isQueueMaster) return null;
+  const isGecko360 = pathname === "/gecko360" || pathname.startsWith("/gecko360/");
+  if (isIsolatedAtlasSession || isStandaloneLabQueue || isQueueMaster || isGecko360) return null;
   const isGame = pathname === "/games" || pathname.startsWith("/games/");
   const label = routeLabel(pathname);
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bodoni_Moda, IBM_Plex_Mono, Inter, Source_Sans_3 } from "next/font/google";
+import { headers } from "next/headers";
 import { LegalFooter } from "@/components/LegalFooter";
 import { GlobalCanalProgress } from "@/components/GlobalCanalProgress";
 import { SiteRouteEffects } from "@/components/SiteRouteEffects";
@@ -91,11 +92,13 @@ const themeScript = `
 })();
 `;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isGecko360 = (await headers()).get("x-gecko360-route") === "1";
+
   return (
     <html
       lang="en"
@@ -104,30 +107,32 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <StructuredData
-          data={[
-            {
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Fourth Canal",
-              url: "https://fourthcanal.com",
-              description: "Independent creator and operator of QueueMaster.",
-            },
-            {
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: "QueueMaster",
-              url: "https://fourthcanal.com",
-              inLanguage: "en-US",
-              description: "A realtime queue for classrooms, office hours, labs, and shared spaces.",
-            },
-          ]}
-        />
-        <SiteRouteEffects />
-        <GlobalCanalProgress />
+        {!isGecko360 ? (
+          <StructuredData
+            data={[
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: "Fourth Canal",
+                url: "https://fourthcanal.com",
+                description: "Independent creator and operator of QueueMaster.",
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: "QueueMaster",
+                url: "https://fourthcanal.com",
+                inLanguage: "en-US",
+                description: "A realtime queue for classrooms, office hours, labs, and shared spaces.",
+              },
+            ]}
+          />
+        ) : null}
+        {!isGecko360 ? <SiteRouteEffects /> : null}
+        {!isGecko360 ? <GlobalCanalProgress /> : null}
         {children}
-        <LegalFooter />
-        <PublicTelemetry />
+        {!isGecko360 ? <LegalFooter /> : null}
+        {!isGecko360 ? <PublicTelemetry /> : null}
       </body>
     </html>
   );

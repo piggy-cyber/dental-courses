@@ -2,6 +2,7 @@
 
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
 
 const PRIVATE_PATH_PREFIXES = [
@@ -16,6 +17,7 @@ const PRIVATE_PATH_PREFIXES = [
   "/owner",
   "/preview-lab",
   "/profile",
+  "/gecko360",
   "/queue/dashboard",
   "/queue/r",
   "/resource",
@@ -53,9 +55,10 @@ function isVercelHost() {
 }
 
 export function PublicTelemetry() {
+  const pathname = usePathname();
   const shouldTrack = useSyncExternalStore(subscribeToHost, isVercelHost, () => false);
 
-  if (!shouldTrack) return null;
+  if (!shouldTrack || shouldExclude(pathname)) return null;
 
   return (
     <>

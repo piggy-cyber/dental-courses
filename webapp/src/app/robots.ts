@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/queue/about", "/queue/instructions", "/queue/privacy", "/queue/terms", "/visilearn/privacy"],
+        allow: ["/", "/queue/about", "/queue/instructions", "/queue/privacy", "/queue/terms", "/visilearn/privacy", "/gecko360", "/gecko360/privacy", "/gecko360/terms"],
         disallow: [
           "/api/",
           "/auth/",

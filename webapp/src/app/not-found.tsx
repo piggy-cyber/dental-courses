@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { PublicHeader } from "@/components/PublicHeader";
+import { geckoStyles as styles } from "@/components/gecko360/GeckoShell";
 
 const RECOVERY_LINKS = [
   {
@@ -23,7 +25,30 @@ const RECOVERY_LINKS = [
   },
 ] as const;
 
-export default function NotFound() {
+export default async function NotFound() {
+  const isGecko360 = (await headers()).get("x-gecko360-route") === "1";
+  if (isGecko360) {
+    return (
+      <div className={styles.site} data-gecko360-root="true">
+        <main className={styles.legalMain}>
+          <header className={styles.legalHero}>
+            <p className={styles.eyebrow}>Gecko360</p>
+            <h1>That page slipped away.</h1>
+            <p className={styles.legalIntro}>
+              The link may be old or mistyped. Return to the Gecko360 product page to
+              continue.
+            </p>
+            <div className={styles.heroActions}>
+              <Link className={styles.primaryCta} href="/gecko360">
+                Return to Gecko360
+              </Link>
+            </div>
+          </header>
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="fc-site public-core-page public-not-found-page">
       <PublicHeader />
