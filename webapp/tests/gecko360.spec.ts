@@ -53,6 +53,20 @@ test("Gecko360 has an isolated route error boundary", () => {
   expect(source).not.toMatch(/QueueMaster|Fourth Canal|href="\/support"/i);
 });
 
+test("root error fallbacks cannot leak parent branding into Gecko360", () => {
+  const fallbacks = ["src/app/error.tsx", "src/app/global-error.tsx"].map((file) =>
+    fs.readFileSync(path.join(process.cwd(), file), "utf8"),
+  );
+
+  for (const source of fallbacks) {
+    expect(source).not.toMatch(/QueueMaster|Fourth Canal|fc-site|site-legal-footer|href=/i);
+    expect(source).toMatch(/Temporary problem/);
+    expect(source).toMatch(/Try again/);
+  }
+  expect(fallbacks[0]).toContain('data-root-error="true"');
+  expect(fallbacks[1]).toContain('data-global-error="true"');
+});
+
 test("Gecko360 has absolute metadata, its own icon, and SoftwareApplication data", async ({ page }) => {
   await page.goto("/gecko360");
 
