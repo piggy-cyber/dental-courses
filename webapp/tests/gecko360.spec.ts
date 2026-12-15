@@ -1,4 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
+import fs from "node:fs";
+import path from "node:path";
 
 const routes = [
   { path: "/gecko360", heading: /stick better controls/i },
@@ -41,6 +43,14 @@ test("Gecko360 raw HTML never serializes the parent site brand", async ({ reques
     expect(html).not.toContain("@vercel/analytics");
     expect(html).not.toContain("@vercel/speed-insights");
   }
+});
+
+test("Gecko360 has an isolated route error boundary", () => {
+  const source = fs.readFileSync(path.join(process.cwd(), "src/app/gecko360/error.tsx"), "utf8");
+
+  expect(source).toContain('data-gecko360-error="true"');
+  expect(source).toContain('href="/gecko360"');
+  expect(source).not.toMatch(/QueueMaster|Fourth Canal|href="\/support"/i);
 });
 
 test("Gecko360 has absolute metadata, its own icon, and SoftwareApplication data", async ({ page }) => {
