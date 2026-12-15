@@ -153,6 +153,9 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
     page.locator("p").filter({ hasText: /Those requests do not include Echo360 activity, lesson titles, captions, transcripts/i }),
   ).toBeVisible();
   await expect(page.getByText(/ExtensionPay receives ordinary network request information.*IP address/i)).toBeVisible();
+  await expect(page.getByText(/requested VTT export.*suggested filename.*MIME type.*referrer/i)).toBeVisible();
+  await expect(page.getByText(/does not store that metadata and leaves unrelated downloads unchanged/i)).toBeVisible();
+  await expect(page.getByText(/checkout, payment, or subscription-management services/i)).toBeVisible();
   await expect(page.getByText(/Stripe may process an IP address.*approximate location derived from the IP address/i)).toBeVisible();
   await expect(page.getByText(/does not request GPS or precise device location/i)).toBeVisible();
   await expect(

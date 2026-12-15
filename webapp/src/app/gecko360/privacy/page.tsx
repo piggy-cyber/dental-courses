@@ -89,6 +89,12 @@ export default function Gecko360PrivacyPage() {
           restricted media stream.
         </p>
         <p>
+          During a requested VTT export, Gecko360 briefly examines the URL, final URL,
+          suggested filename, MIME type, and referrer of newly created downloads only to
+          identify and rename the requested Echo360 transcript. It does not store that
+          metadata and leaves unrelated downloads unchanged.
+        </p>
+        <p>
           Local extension data remains in your Chrome profile until you reset Gecko360 or
           remove the extension. Downloaded files remain on your computer until you delete
           them. Removing Gecko360 does not automatically cancel a paid subscription; use
@@ -141,12 +147,12 @@ export default function Gecko360PrivacyPage() {
         <p>
           When Gecko360 contacts ExtensionPay, ExtensionPay receives ordinary network
           request information such as the requesting IP address and browser request
-          headers. When you use Stripe&apos;s checkout or payment services, Stripe may process
-          an IP address, browser or device signals, and approximate location derived from
-          the IP address for payment processing, security, fraud prevention, tax, and legal
-          compliance. Gecko360 does not request GPS or precise device location and does not
-          add Echo360 activity, lesson titles, captions, transcripts, school credentials,
-          or downloads to those provider requests.
+          headers. When you use Stripe&apos;s checkout, payment, or subscription-management
+          services, Stripe may process an IP address, browser or device signals, and
+          approximate location derived from the IP address for payment processing, security,
+          fraud prevention, tax, and legal compliance. Gecko360 does not request GPS or
+          precise device location and does not add Echo360 activity, lesson titles, captions,
+          transcripts, school credentials, or downloads to those provider requests.
         </p>
       </section>
 
