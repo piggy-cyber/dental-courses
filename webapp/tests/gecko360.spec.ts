@@ -82,7 +82,7 @@ test("Gecko360 has absolute metadata, its own icon, and SoftwareApplication data
   await expect(page.locator("meta[property='og:site_name']")).toHaveAttribute("content", "Gecko360");
   await expect(page.locator("meta[property='og:image']").first()).toHaveAttribute(
     "content",
-    "https://fourthcanal.com/gecko360/premium-captions.png",
+    "https://fourthcanal.com/gecko360/playback-controls.png",
   );
   await expect(page.locator("link[rel~='icon'][href='https://fourthcanal.com/gecko360/gecko360-icon-512.png']")).toHaveCount(1);
 
@@ -93,7 +93,7 @@ test("Gecko360 has absolute metadata, its own icon, and SoftwareApplication data
   expect(structuredData[0]).toMatchObject({
     "@type": "SoftwareApplication",
     name: "Gecko360",
-    softwareVersion: "2.0.0",
+    softwareVersion: "2.0.2",
     author: { "@type": "Person", name: "Rick Ahn" },
   });
   expect(JSON.stringify(structuredData)).not.toMatch(/QueueMaster|Fourth Canal/);
@@ -113,12 +113,15 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
   await expect(page.getByText("$3.99", { exact: false }).first()).toBeVisible();
   await expect(page.getByText(/seven-day no-card trial/i).first()).toBeVisible();
   await expect(page.getByText("TXT and VTT caption downloads", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("Default Gecko360 theme", { exact: true })).toBeVisible();
-  await expect(page.getByText(/Premium opens Echo360’s own video-download choices/i)).toBeVisible();
-  await expect(page.getByText(/Restrictions are never bypassed/i)).toBeVisible();
+  await expect(page.getByText(/Focus View with source, fullscreen, and caption choices/i)).toBeVisible();
+  await expect(page.getByText(/Stable audio and the Default Gekko/i)).toBeVisible();
+  await expect(page.getByText(/Off until you enable it/i).first()).toBeVisible();
+  await page.getByText("Does Gecko360 download lecture video or audio?").click();
+  await expect(page.getByText(/does not discover, reconstruct, unlock, or download lecture video or audio/i).first()).toBeVisible();
   await expect(page.getByText(/Coming soon to the Chrome Web Store/i).first()).toBeVisible();
   await expect(page.getByText(/No Gecko360 website account is required/i)).toBeVisible();
   await expect(page.getByText(/Start the seven-day Premium trial with an email confirmation/i)).toBeVisible();
+  await expect(page.getByText(/No lecture data sent to the developer/i)).toBeVisible();
 
   const controlDemo = page.locator("[data-gecko-control-demo='true']");
   await expect(controlDemo.locator("[data-control-row]")).toHaveCount(2);
@@ -140,15 +143,19 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
   await expect(page.getByText(/Renewal charges are non-refundable except where legally required/i)).toBeVisible();
   await expect(page.getByText(/approved eligible refund includes immediate subscription cancellation/i)).toBeVisible();
   await expect(page.getByText(/Premium access ends when the payment provider records the cancellation.*Free features remain available/i)).toBeVisible();
-  await expect(page.getByText(/Gecko360 Free includes basic speed controls, TXT and VTT caption downloads/i)).toBeVisible();
-  await expect(page.getByText(/does not bypass an.*download restriction/i)).toBeVisible();
+  await expect(page.getByText(/Gecko360 Free includes speed controls, 10-second and one-minute seek/i)).toBeVisible();
+  await expect(page.getByText(/does not discover, reconstruct, unlock, or download lecture video or audio/i)).toBeVisible();
+  await expect(page.getByText(/remains off on Echo360 until you review its in-product disclosure/i)).toBeVisible();
   await expect(page.getByText(/not affiliated with, endorsed by, sponsored by, or an official product of Echo360/i).first()).toBeVisible();
 
   await page.goto("/gecko360/privacy");
-  await expect(page.getByText(/This release does not discover, restyle, or modify Echo360 Courses/i)).toBeVisible();
-  await expect(page.getByText(/normally uses Chrome Sync storage/i)).toBeVisible();
-  await expect(page.getByText(/local extension-storage fallback if Sync is unavailable/i)).toBeVisible();
-  await expect(page.getByText(/when a supported lesson opens and during bounded refreshes/i)).toBeVisible();
+  await expect(page.getByText(/This release does not restyle or modify Echo360 Courses/i)).toBeVisible();
+  await expect(page.getByText(/remains off on Echo360 until you review its in-product disclosure/i)).toBeVisible();
+  await expect(page.getByText(/AES-GCM encrypted records/i)).toBeVisible();
+  await expect(page.getByText(/non-exportable browser key/i)).toBeVisible();
+  await expect(page.getByText(/removed from Chrome Sync and local extension storage/i)).toBeVisible();
+  await expect(page.getByText(/Account services remain off until you explicitly choose/i)).toBeVisible();
+  await expect(page.getByText(/After account services have been activated by an account action/i)).toBeVisible();
   await expect(
     page.locator("p").filter({ hasText: /Those requests do not include Echo360 activity, lesson titles, captions, transcripts/i }),
   ).toBeVisible();

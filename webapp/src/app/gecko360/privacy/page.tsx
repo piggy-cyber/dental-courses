@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "https://fourthcanal.com/gecko360/premium-captions.png",
+        url: "https://fourthcanal.com/gecko360/playback-controls.png",
         width: 1280,
         height: 800,
         alt: "Gecko360 caption settings and lesson preview",
@@ -37,9 +37,15 @@ export default function Gecko360PrivacyPage() {
         <h2>Scope and product boundary</h2>
         <p>
           Gecko360 is an independent Chrome extension for supported Echo360 lesson-player
-          pages. This release does not discover, restyle, or modify Echo360 Courses, Library,
-          or section pages. It does not record or resume lesson positions, and it does not
-          ask for your school password.
+          pages. This release does not restyle or modify Echo360 Courses, Library, or
+          section pages. It does not record or resume where you stopped watching, and it
+          does not ask for your school password.
+        </p>
+        <p className={styles.legalCallout}>
+          Gecko360 remains off on Echo360 until you review its in-product disclosure and
+          choose Enable on Echo360. Choosing Not now leaves its lesson tools unregistered.
+          You can disable Gecko360 later in Settings, which removes its controls from open
+          Echo360 pages.
         </p>
         <p>
           Gecko360 uses your existing authorized Echo360 browser session only to provide
@@ -47,11 +53,11 @@ export default function Gecko360PrivacyPage() {
           school have their own privacy practices.
         </p>
         <p>
-          A DOM-inert caption-source preloader may start on native Courses, Library, and
-          section routes so caption sources remain available if Echo360 navigates into a
-          lesson without a full page reload. It observes resource-timing names in memory,
-          does not read or alter the visible native page, and discards non-lesson
-          observations.
+          After you enable Gecko360, a DOM-inert caption-source preloader may start on
+          native Courses, Library, and section routes so caption sources remain available
+          if Echo360 navigates into a lesson without a full page reload. It observes
+          resource-timing names in memory, does not read or alter the visible native page,
+          and discards non-lesson observations.
         </p>
       </section>
 
@@ -62,8 +68,8 @@ export default function Gecko360PrivacyPage() {
           <li>The current supported Echo360 lesson URL and title.</li>
           <li>Player state needed to show speed, caption, Focus, and shortcut controls during the open lesson.</li>
           <li>Caption cues, transcript text, and caption resource addresses available to your authorized lesson.</li>
-          <li>The availability and labels of video-download choices that Echo360 exposes to your signed-in account.</li>
           <li>Your Gecko360 settings, selected theme, caption preferences, shortcut choices, and controller visibility.</li>
+          <li>The Gekko&apos;s screen position for each lesson so its placement can be restored.</li>
           <li>The TXT or VTT download you expressly request.</li>
         </ul>
         <p>
@@ -76,17 +82,20 @@ export default function Gecko360PrivacyPage() {
       <section>
         <h2>Local storage, downloads, and deletion</h2>
         <p>
-          Gecko360 stores preferences and its smaller Premium-entitlement cache in local
-          Chrome extension storage. The packaged ExtensionPay library normally uses Chrome
-          Sync storage for its installation date, installation-specific access key, and
-          latest user record, with a local extension-storage fallback if Sync is unavailable.
-          Those billing-access values may therefore follow your Chrome profile&apos;s Sync
-          settings. Gecko360 does not save lesson playback positions or maintain a
+          Gecko360 stores general preferences in local Chrome extension storage. Per-lesson
+          identifiers and Gekko coordinates are stored as AES-GCM encrypted records. It
+          also encrypts the ExtensionPay installation date,
+          installation-specific access key, latest user record, and its smaller
+          Premium-entitlement cache. The encryption key is created as a non-exportable
+          browser key and stored separately in IndexedDB. Existing unencrypted per-lesson
+          positions are migrated after lesson access is enabled and a supported lesson uses
+          them, then removed from ordinary local storage. Existing unencrypted account
+          records are migrated after you choose an account action, then removed from Chrome
+          Sync and local extension storage. Those account values do not follow Chrome Sync
+          after migration. Gecko360 does not save where you stopped watching or maintain a
           course-browsing history. Caption text is processed for the current lesson and is
-          saved as a file only when you request a TXT or VTT download. A Premium
-          video-download request opens only the choices Echo360 already permits for the
-          current signed-in lesson; Gecko360 does not reconstruct, scrape, or unlock a
-          restricted media stream.
+          saved as a file only when you request a TXT or VTT download. Gecko360 does not
+          discover, reconstruct, scrape, unlock, or download lecture video or audio.
         </p>
         <p>
           During a requested VTT export, Gecko360 briefly examines the URL, final URL,
@@ -105,7 +114,9 @@ export default function Gecko360PrivacyPage() {
       <section>
         <h2>Premium trial, payment, and access recovery</h2>
         <p>
-          Gecko360 uses <a href="https://extensionpay.com/">ExtensionPay</a> to start the
+          Account services remain off until you explicitly choose Trial, Buy, Restore, or
+          Manage. The disclosure beside those controls identifies ExtensionPay before the
+          request. Gecko360 then uses <a href="https://extensionpay.com/">ExtensionPay</a> to start the
           seven-day no-card trial, verify Premium access, restore access, and open
           subscription management. Purchasing Premium opens an ExtensionPay payment page
           backed by Stripe. You can review <a href="https://extensionpay.com/">ExtensionPay&apos;s
@@ -115,8 +126,8 @@ export default function Gecko360PrivacyPage() {
         <p>
           ExtensionPay&apos;s latest user record can include a billing email and trial or
           subscription status, alongside its installation date and installation-specific
-          access key. Gecko360 keeps a separate local access cache with the status, plan
-          interval, access deadlines, and last successful verification time. Stripe
+          access key. Gecko360 keeps the encrypted local access cache described above with
+          the status, plan interval, access deadlines, and last successful verification time. Stripe
           processes payment details; Gecko360 does not receive or store your full card
           number.
         </p>
@@ -129,11 +140,12 @@ export default function Gecko360PrivacyPage() {
       <section>
         <h2>Network access and service providers</h2>
         <p>
-          Gecko360 connects to supported Echo360 domains to provide lesson features using
-          your authorized session. Gecko360 may ask ExtensionPay to refresh plan or
-          entitlement status when a supported lesson opens and during bounded refreshes
-          while that lesson remains open; the popup and Settings can also request status
-          when they open or regain focus. Those requests do not include Echo360 activity,
+          Gecko360 connects to supported Echo360 domains only after you enable lesson access
+          and then provides features using your authorized session. After account services
+          have been activated by an account action, Gecko360 may ask ExtensionPay to refresh
+          plan or entitlement status when a supported lesson opens and during bounded
+          refreshes while that lesson remains open; the popup and Settings can also request
+          status when they open or regain focus. Those requests do not include Echo360 activity,
           lesson titles, captions, transcripts, school credentials, or downloads. Stripe
           processes a payment only when you choose to purchase. Chrome handles extension
           storage and requested file downloads.
@@ -175,10 +187,10 @@ export default function Gecko360PrivacyPage() {
         <h2>Chrome permissions</h2>
         <p>Gecko360 requests only the permissions needed for its disclosed features:</p>
         <ul>
-          <li><strong>Echo360 host access</strong> to run the lesson tools on supported Echo360 pages.</li>
-          <li><strong>Storage</strong> for your settings and Premium access status.</li>
-          <li><strong>Downloads</strong> for TXT or VTT files you request. Echo360 itself handles any permitted video file you select in its Download Assets window.</li>
-          <li><strong>Scripting and web navigation</strong> to activate the lesson tools after supported navigation.</li>
+          <li><strong>Echo360 host access</strong> to run the disclosed tools on supported pages after you enable Gecko360.</li>
+          <li><strong>Storage</strong> for your settings and encrypted per-lesson position and Premium access records.</li>
+          <li><strong>Downloads</strong> only for the TXT or VTT transcript file you request.</li>
+          <li><strong>Scripting and web navigation</strong> to register, verify, and activate packaged lesson tools after supported navigation.</li>
         </ul>
       </section>
 
@@ -210,7 +222,8 @@ export default function Gecko360PrivacyPage() {
           other sensitive records.
         </p>
         <p>
-          You can disable Gecko360 controls in Settings, reset local preferences, remove
+          You can disable all Gecko360 lesson access or individual controls in Settings,
+          reset local preferences, remove
           the extension, delete downloaded files, manage or cancel the annual subscription,
           and request access, correction, or deletion of developer-controlled personal
           information where applicable.

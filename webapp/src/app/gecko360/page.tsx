@@ -5,7 +5,7 @@ import { StructuredData } from "@/components/StructuredData";
 import { geckoStyles as styles } from "@/components/gecko360/GeckoShell";
 
 const description =
-  "Gecko360 adds focused speed, caption, transcript, shortcut, and theme controls to supported Echo360 lesson players.";
+  "Gecko360 adds speed, seek, Focus View, transcripts, captions, shortcuts, and themes to supported Echo360 lesson players.";
 
 export const metadata: Metadata = {
   title: { absolute: "Gecko360 — Better controls for Echo360 lessons" },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "https://fourthcanal.com/gecko360/premium-captions.png",
+        url: "https://fourthcanal.com/gecko360/playback-controls.png",
         width: 1280,
         height: 800,
         alt: "Gecko360 caption settings and lesson preview",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Gecko360 — Better controls for Echo360 lessons",
     description,
-    images: ["https://fourthcanal.com/gecko360/premium-captions.png"],
+    images: ["https://fourthcanal.com/gecko360/playback-controls.png"],
   },
 };
 
@@ -49,9 +49,9 @@ const features = [
   },
   {
     icon: "◉",
-    title: "Focus view",
-    copy: "Reduce surrounding clutter when you need the lesson—not the rest of the page—to hold your attention.",
-    access: "Premium",
+    title: "Focus View",
+    copy: "Choose a video source, fullscreen, and available Echo360 captions from the Gekko. Focus View stays free.",
+    access: "Free",
   },
   {
     icon: "TXT",
@@ -60,10 +60,10 @@ const features = [
     access: "Free",
   },
   {
-    icon: "↓",
-    title: "Permitted video downloads",
-    copy: "Premium opens Echo360’s own video-download choices when your instructor or institution allows them. Restrictions are never bypassed.",
-    access: "Premium",
+    icon: "10s",
+    title: "Seek without scrubbing",
+    copy: "Jump backward or forward by 10 seconds or one minute without losing the thread of the lesson.",
+    access: "Free",
   },
   {
     icon: "⌘",
@@ -72,10 +72,10 @@ const features = [
     access: "Premium",
   },
   {
-    icon: "Aa",
-    title: "A theme worth noticing",
-    copy: "Default stays free. Premium unlocks every Gecko360 theme across the extension’s own controls and settings.",
-    access: "Premium",
+    icon: "✓",
+    title: "Off until you enable it",
+    copy: "Gecko360 shows a clear in-product disclosure first. You can enable or disable all Echo360 lesson access in Settings.",
+    access: "Your choice",
   },
 ] as const;
 
@@ -87,7 +87,7 @@ const softwareApplication = {
   applicationCategory: "BrowserApplication",
   applicationSubCategory: "Chrome extension",
   operatingSystem: "ChromeOS, macOS, Windows, Linux",
-  softwareVersion: "2.0.0",
+  softwareVersion: "2.0.2",
   description,
   image: "https://fourthcanal.com/gecko360/gecko360-icon-512.png",
   author: {
@@ -121,7 +121,7 @@ const softwareApplication = {
     "Readable captions",
     "Focus view",
     "TXT and VTT caption downloads",
-    "Echo-permitted video downloads",
+    "10-second and one-minute seek controls",
     "Keyboard shortcuts",
     "Gecko360 interface themes",
   ],
@@ -153,9 +153,10 @@ export default function Gecko360Page() {
               </Link>
             </div>
             <p className={styles.availability}>
-              <strong>Free forever:</strong> basic speed controls, TXT/VTT downloads, and the
-              Default theme. No Gecko360 website account is required. Start the seven-day
-              Premium trial with an email confirmation—no card needed.
+              <strong>Free forever:</strong> speed, 10-second and one-minute seek, Focus View,
+              TXT/VTT downloads, stable audio, and the Default Gekko. No Gecko360 website
+              account is required. Start the seven-day Premium trial with an email
+              confirmation—no card needed.
             </p>
           </div>
           <div className={styles.heroVisual} aria-label="Gecko360 cartoon lecturer mascot">
@@ -173,8 +174,8 @@ export default function Gecko360Page() {
 
         <section className={styles.trustStrip} aria-label="Gecko360 product boundaries">
           <div>
-            <span><strong>Echo-only</strong> page access</span>
-            <span><strong>No</strong> bypass of Echo360 download restrictions</span>
+            <span><strong>Off</strong> until you enable it</span>
+            <span><strong>No</strong> lecture data sent to the developer</span>
             <span><strong>No</strong> course-page redesign</span>
           </div>
         </section>
@@ -227,7 +228,7 @@ export default function Gecko360Page() {
                 <span data-control="settings">⚙</span>
               </div>
             </div>
-            <p className={styles.playerHint}>The download button opens the popup for TXT, VTT, and permitted video choices.</p>
+            <p className={styles.playerHint}>The download button opens the popup for user-requested TXT and VTT transcript exports.</p>
           </div>
         </section>
 
@@ -280,8 +281,10 @@ export default function Gecko360Page() {
               <p className={styles.price}>$0</p>
               <ul className={styles.featureList}>
                 <li>Basic lesson speed controls</li>
+                <li>10-second and one-minute seek</li>
+                <li>Focus View with source, fullscreen, and caption choices</li>
                 <li>TXT and VTT caption downloads</li>
-                <li>Default Gecko360 theme</li>
+                <li>Stable audio and the Default Gekko</li>
                 <li>No Gecko360 account required</li>
               </ul>
             </article>
@@ -291,10 +294,9 @@ export default function Gecko360Page() {
               <p className={styles.price}>$3.99 <small>/ year</small></p>
               <ul className={styles.featureList}>
                 <li>Readable, adjustable captions</li>
-                <li>Focus view</li>
-                <li>Echo-permitted video downloads</li>
+                <li>Play and pause from Gekko</li>
                 <li>Keyboard shortcuts</li>
-                <li>Every Gecko360 UI theme</li>
+                <li>Every theme plus Gekko size, opacity, and position</li>
               </ul>
               <p className={styles.trialNote}>
                 Confirm your email to start the seven-day no-card trial. The trial ends
@@ -321,7 +323,7 @@ export default function Gecko360Page() {
             </details>
             <details>
               <summary>Does Gecko360 download lecture video or audio?</summary>
-              <p>Premium can open Echo360’s own available video-download choices. If your instructor, institution, media permissions, or unanswered interactive polls disable video downloads, Gecko360 does not bypass that restriction. TXT and VTT transcript downloads remain free.</p>
+              <p>No. Gecko360 exports only the TXT or VTT transcript you request. It does not discover, reconstruct, unlock, or download lecture video or audio.</p>
             </details>
             <details>
               <summary>Do I need a Gecko360 website account?</summary>
@@ -334,6 +336,10 @@ export default function Gecko360Page() {
             <details>
               <summary>Does Gecko360 track my lectures?</summary>
               <p>No product analytics are built into the extension, and Gecko360 does not send your Echo360 activity, transcripts, or school credentials to the developer or billing providers.</p>
+            </details>
+            <details>
+              <summary>When does Gecko360 start running on Echo360?</summary>
+              <p>Only after you review the in-product disclosure and choose Enable on Echo360. You can disable it later in Settings, which removes Gecko360 from open lesson pages while keeping your saved preferences.</p>
             </details>
             <details>
               <summary>Is Gecko360 made by Echo360 or my school?</summary>

@@ -68,7 +68,7 @@ export function GeckoLegalPage({ eyebrow, title, intro, children }: LegalPagePro
       <header className={styles.legalHero}>
         <p className={styles.eyebrow}>{eyebrow}</p>
         <h1>{title}</h1>
-        <p className={styles.effective}>Effective and last updated: December 15, 2026</p>
+        <p className={styles.effective}>Effective and last updated: December 16, 2026</p>
         <p className={styles.legalIntro}>{intro}</p>
       </header>
       <div className={styles.legalContent}>{children}</div>

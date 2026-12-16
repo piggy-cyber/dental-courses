@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "https://fourthcanal.com/gecko360/premium-captions.png",
+        url: "https://fourthcanal.com/gecko360/playback-controls.png",
         width: 1280,
         height: 800,
         alt: "Gecko360 caption settings and lesson preview",
@@ -51,14 +51,25 @@ export default function Gecko360TermsPage() {
       <section>
         <h2>Free access and Premium features</h2>
         <p>
-          Gecko360 Free includes basic speed controls, TXT and VTT caption downloads, and
-          the Default theme. Premium includes captions, Focus view, keyboard shortcuts,
-          all Gecko360 interface themes, and a shortcut to video-download choices that
-          Echo360 makes available to the signed-in user. Gecko360 does not bypass an
-          instructor, institution, media, term, role, or interactive-poll download
-          restriction. Features may be adjusted when necessary for
+          Gecko360 Free includes speed controls, 10-second and one-minute seek, stable
+          audio, Focus View, TXT and VTT transcript downloads, and the Default Gekko.
+          Premium applies Gecko360 captions and caption styling, Gekko play/pause,
+          keyboard shortcuts, every Gecko360 theme, and Gekko size, opacity, and position
+          on supported lessons. Every account can preview those settings locally.
+          Gecko360 does not discover, reconstruct, unlock, or download lecture video or
+          audio. Features may be adjusted when necessary for
           compatibility, security, law, or Chrome Web Store policy, but paid access will not
           be represented as including a feature that is knowingly unavailable.
+        </p>
+      </section>
+
+      <section>
+        <h2>Lesson access and your choice</h2>
+        <p>
+          Gecko360 remains off on Echo360 until you review its in-product disclosure and
+          choose to enable it. You can disable lesson access later in Settings. Disabling
+          removes Gecko360 controls from open Echo360 pages but does not delete your saved
+          preferences, downloaded files, or subscription record.
         </p>
       </section>
 
