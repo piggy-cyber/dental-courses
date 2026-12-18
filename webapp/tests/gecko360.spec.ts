@@ -3,10 +3,13 @@ import fs from "node:fs";
 import path from "node:path";
 
 const routes = [
-  { path: "/gecko360", heading: /stick better controls/i },
+  { path: "/gecko360", heading: /your lecture\. your pace\./i },
   { path: "/gecko360/privacy", heading: "Privacy Policy" },
   { path: "/gecko360/terms", heading: "Terms of Service" },
 ] as const;
+
+const storeExtensionId = "jnnfelinfdhiehgclnppbodhbhoidjpl";
+const releaseScreens = ["playback", "focus", "transcripts", "captions", "themes-shortcuts"] as const;
 
 async function expectIsolatedGeckoPage(page: Page) {
   await expect(page.locator("[data-gecko360-root='true']")).toBeVisible();
@@ -82,7 +85,7 @@ test("Gecko360 has absolute metadata, its own icon, and SoftwareApplication data
   await expect(page.locator("meta[property='og:site_name']")).toHaveAttribute("content", "Gecko360");
   await expect(page.locator("meta[property='og:image']").first()).toHaveAttribute(
     "content",
-    "https://fourthcanal.com/gecko360/playback-controls.png",
+    "https://fourthcanal.com/gecko360/release-2.0.2/playback.webp",
   );
   await expect(page.locator("link[rel~='icon'][href='https://fourthcanal.com/gecko360/gecko360-icon-512.png']")).toHaveCount(1);
 
@@ -96,7 +99,13 @@ test("Gecko360 has absolute metadata, its own icon, and SoftwareApplication data
     softwareVersion: "2.0.2",
     author: { "@type": "Person", name: "Rick Ahn" },
   });
+  expect(structuredData[0].installUrl).toContain(storeExtensionId);
+  expect(structuredData[0].offers).toEqual(expect.arrayContaining([
+    expect.objectContaining({ price: "0", availability: "https://schema.org/InStock" }),
+    expect.objectContaining({ price: "3.99", availability: "https://schema.org/InStock" }),
+  ]));
   expect(JSON.stringify(structuredData)).not.toMatch(/QueueMaster|Fourth Canal/);
+  expect(JSON.stringify(structuredData)).not.toContain("PreOrder");
 
   for (const [path, canonical] of [
     ["/gecko360/privacy", "https://fourthcanal.com/gecko360/privacy"],
@@ -108,29 +117,103 @@ test("Gecko360 has absolute metadata, its own icon, and SoftwareApplication data
   }
 });
 
-test("pricing, refund, seller, cancellation, and non-affiliation claims are explicit", async ({ page }) => {
+test("installation and purchase actions lead to the released product and current pricing", async ({ page }) => {
   await page.goto("/gecko360");
-  await expect(page.getByText("$3.99", { exact: false }).first()).toBeVisible();
-  await expect(page.getByText(/seven-day no-card trial/i).first()).toBeVisible();
-  await expect(page.getByText("TXT and VTT caption downloads", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText(/Focus View with source, fullscreen, and caption choices/i)).toBeVisible();
-  await expect(page.getByText(/Stable audio and the Default Gekko/i)).toBeVisible();
-  await expect(page.getByText(/Off until you enable it/i).first()).toBeVisible();
-  await page.getByText("Does Gecko360 download lecture video or audio?").click();
-  await expect(page.getByText(/does not discover, reconstruct, unlock, or download lecture video or audio/i).first()).toBeVisible();
-  await expect(page.getByText(/Coming soon to the Chrome Web Store/i).first()).toBeVisible();
-  await expect(page.getByText(/No Gecko360 website account is required/i)).toBeVisible();
-  await expect(page.getByText(/Start the seven-day Premium trial with an email confirmation/i)).toBeVisible();
-  await expect(page.getByText(/No lecture data sent to the developer/i)).toBeVisible();
 
-  const controlDemo = page.locator("[data-gecko-control-demo='true']");
-  await expect(controlDemo.locator("[data-control-row]")).toHaveCount(2);
-  await expect(controlDemo.locator("[data-control]")).toHaveCount(13);
-  await expect(controlDemo.locator("[data-control='downloads']")).toContainText(/popup/i);
-  await expect(controlDemo.locator("[data-control='focus'], [data-control='txt']")).toHaveCount(0);
-  await page.getByText("Will Gecko360 change my Echo360 Courses or Library pages?").click();
-  await expect(page.getByText(/This release leaves Courses, Library, and section pages native and untouched/i)).toBeVisible();
+  const installLinks = page.getByRole("link", { name: /add to chrome/i });
+  expect(await installLinks.count()).toBeGreaterThan(0);
+  for (const link of await installLinks.all()) {
+    const destination = new URL((await link.getAttribute("href"))!);
+    expect(destination.origin).toBe("https://chromewebstore.google.com");
+    expect(destination.pathname).toContain(storeExtensionId);
+  }
 
+  const premiumLink = page.locator("main").getByRole("link", { name: "Buy Premium", exact: true }).first();
+  await expect(premiumLink).toHaveAttribute("href", "#compare");
+  await premiumLink.focus();
+  await expect(premiumLink).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/gecko360#compare$/);
+
+  const comparison = page.locator("#compare");
+  await expect(comparison).toContainText("$3.99");
+  await expect(comparison).toContainText(/USD/);
+  await expect(comparison).toContainText(/year/i);
+  await expect(comparison).toContainText(/seven.day/i);
+  await expect(comparison).toContainText(/email/i);
+  await expect(comparison).toContainText(/no card|no credit card|without.*card/i);
+  await expect(comparison).toContainText(/renew.*unless cancel/i);
+
+  const freePlan = comparison.locator("article").filter({ hasText: /Gecko360 Free/ });
+  await expect(freePlan).toContainText(/Focus View/);
+  await expect(freePlan).toContainText(/TXT.*VTT/);
+  await expect(freePlan).toContainText(/Default/);
+
+  const upgrade = page.locator("#upgrade");
+  await expect(upgrade).toContainText(/Open Gecko360/);
+  await expect(upgrade).toContainText("Choose Plans & Help");
+  await expect(upgrade).toContainText(/Buy Premium/);
+  await expect(page.locator("a[href*='extensionpay.com'][href*='api_key']")).toHaveCount(0);
+  await expect(page.locator("[data-gecko-control-demo]")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/coming soon|launch pending|release candidate|fixed control bar/i);
+});
+
+test("current screenshots load with descriptions and deferred lower-page images", async ({ page }) => {
+  await page.goto("/gecko360");
+
+  for (const name of releaseScreens) {
+    const screenshot = page.locator(`main img[src*='${name}.webp']`).first();
+    await expect(screenshot).toHaveAttribute("width", "1280");
+    await expect(screenshot).toHaveAttribute("height", "800");
+    expect((await screenshot.getAttribute("alt"))?.length).toBeGreaterThan(15);
+    await screenshot.scrollIntoViewIfNeeded();
+    await expect(screenshot).toBeVisible();
+    await expect.poll(() => screenshot.evaluate((node) => (node as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+
+  expect(await page.locator("main img[loading='lazy']").count()).toBeGreaterThanOrEqual(4);
+  await expect(page.locator("main img[src*='playback.webp']").first()).not.toHaveAttribute("loading", "lazy");
+});
+
+test("frequently asked questions remain independent and keyboard accessible", async ({ page }) => {
+  await page.goto("/gecko360#faq");
+  const questions = page.locator("#faq details");
+  expect(await questions.count()).toBeGreaterThanOrEqual(3);
+
+  for (const question of await questions.all()) {
+    const summary = question.locator("summary");
+    await summary.focus();
+    await expect(summary).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(question).toHaveAttribute("open", "");
+    await expect(question.locator("p").first()).toBeVisible();
+  }
+
+  await expect(questions.first()).toHaveAttribute("open", "");
+  await questions.first().locator("summary").press("Enter");
+  await expect(questions.first()).not.toHaveAttribute("open", "");
+  await expect(questions.nth(1)).toHaveAttribute("open", "");
+});
+
+test("product information, purchase guidance, and FAQs work without JavaScript", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 1440, height: 1000 } });
+  try {
+    await page.goto(new URL("/gecko360", baseURL).toString());
+    await expect(page.getByRole("heading", { name: routes[0].heading, level: 1 })).toBeVisible();
+    await page.locator("main").getByRole("link", { name: "Buy Premium", exact: true }).first().click();
+    await expect(page).toHaveURL(/#compare$/);
+    await expect(page.locator("#compare")).toContainText("$3.99");
+    await expect(page.locator("#upgrade")).toContainText(/Choose Plans/);
+    const firstQuestion = page.locator("#faq details").first();
+    await firstQuestion.locator("summary").click();
+    await expect(firstQuestion).toHaveAttribute("open", "");
+    await expect(firstQuestion.locator("p").first()).toBeVisible();
+  } finally {
+    await page.close();
+  }
+});
+
+test("refund, seller, cancellation, privacy, and non-affiliation claims remain explicit", async ({ page }) => {
   await page.goto("/gecko360/terms");
   await expect(page.getByText(/Rick Ahn is the independent developer and seller/i)).toBeVisible();
   await expect(page.getByText(/If it displays a different seller name, checkout must not proceed/i)).toBeVisible();
@@ -178,15 +261,46 @@ test("pricing, refund, seller, cancellation, and non-affiliation claims are expl
   );
 });
 
-test("Gecko360 remains readable and contained on a mobile viewport", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+for (const viewport of [{ width: 1440, height: 1000 }, { width: 1920, height: 1080 }]) {
+  test(`Gecko360 remains readable and contained at ${viewport.width} × ${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
 
-  for (const route of routes) {
-    await page.goto(route.path);
-    await expect(page.getByRole("heading", { name: route.heading, level: 1 })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Gecko360 home" })).toBeVisible();
-    await expectIsolatedGeckoPage(page);
+    for (const route of routes) {
+      await page.goto(route.path);
+      await expect(page.getByRole("heading", { name: route.heading, level: 1 })).toBeVisible();
+      await expect(page.getByRole("link", { name: "Gecko360 home" })).toBeVisible();
+      await expectIsolatedGeckoPage(page);
+      await expect(page.locator("body")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(page.locator("body")).toHaveCSS("padding-right", "0px");
+      const root = page.locator("[data-gecko360-root='true']");
+      await expect(root).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      const bounds = await root.evaluate((node) => ({
+        left: node.getBoundingClientRect().left,
+        right: node.getBoundingClientRect().right,
+        viewportWidth: document.documentElement.clientWidth,
+      }));
+      expect(bounds.left).toBeCloseTo(0, 1);
+      expect(bounds.right).toBeCloseTo(bounds.viewportWidth, 1);
+    }
+  });
+}
+
+test("reduced motion keeps product and legal navigation free of animations", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/gecko360");
+
+  for (const destination of ["Privacy", "Gecko360 home"] as const) {
+    const root = page.locator("[data-gecko360-root='true']");
+    await expect(root).toHaveCSS("animation-name", "none");
+    expect(await root.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
+    await expect(page.locator(".fc-route-curtain")).toHaveCount(0);
+    await page.getByRole("link", { name: destination, exact: true }).click();
+    await expect(page).toHaveURL(destination === "Privacy" ? /\/gecko360\/privacy$/ : /\/gecko360$/);
   }
+
+  await expect(page.getByRole("heading", { name: routes[0].heading, level: 1 })).toBeVisible();
+  await expect(page.locator(".fc-route-curtain")).toHaveCount(0);
 });
 
 test("robots and sitemap publish all three Gecko360 routes", async ({ request }) => {

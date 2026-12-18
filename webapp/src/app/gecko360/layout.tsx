@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
-import { GeckoFooter, GeckoHeader, geckoStyles as styles } from "@/components/gecko360/GeckoShell";
+import {
+  GeckoFooter,
+  GeckoHeader,
+  geckoStyles as styles,
+} from "@/components/gecko360/GeckoShell";
 
 const description =
   "Gecko360 adds focused speed, caption, transcript, shortcut, and theme controls to supported Echo360 lesson players.";
@@ -40,10 +44,10 @@ export const metadata: Metadata = {
     description,
     images: [
       {
-        url: "https://fourthcanal.com/gecko360/premium-captions.png",
+        url: "https://fourthcanal.com/gecko360/release-2.0.2/playback.webp",
         width: 1280,
         height: 800,
-        alt: "Gecko360 caption settings and lesson preview",
+        alt: "Current Gecko360 floating Gekko and playback settings",
       },
     ],
   },
@@ -51,7 +55,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Gecko360 — Better controls for Echo360 lessons",
     description,
-    images: ["https://fourthcanal.com/gecko360/premium-captions.png"],
+    images: ["https://fourthcanal.com/gecko360/release-2.0.2/playback.webp"],
   },
   robots: {
     index: true,
@@ -59,7 +63,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function Gecko360Layout({ children }: { children: React.ReactNode }) {
+export default function Gecko360Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div className={styles.site} data-gecko360-root="true">
       <a className={styles.skipLink} href="#gecko-main">
